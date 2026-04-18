@@ -1,0 +1,53 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type DocumentChunk {
+  id: ID!
+  text: String!
+  title: String!
+  url: String!
+  framework: String!
+  sectionPath: String!
+  chunkIndex: Int!
+  score: Float!
+}
+
+type IngestionResult {
+  framework: String!
+  chunksIngested: Int!
+}
+
+type RagSource {
+  title: String!
+  text: String!
+  url: String!
+  score: Float!
+}
+
+type RagAnswer {
+  answer: String!
+  sources: [RagSource!]!
+}
+
+type Query {
+  searchDocs(input: SearchDocumentsInput!): [DocumentChunk!]!
+}
+
+input SearchDocumentsInput {
+  query: String!
+  framework: String
+  limit: Float = 5
+}
+
+type Mutation {
+  ingestFramework(framework: String!): IngestionResult!
+  resetVectorStore: Boolean!
+  askRag(input: AskRagInput!): RagAnswer!
+}
+
+input AskRagInput {
+  question: String!
+  framework: String
+  limit: Int = 4
+}
